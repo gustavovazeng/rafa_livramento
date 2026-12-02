@@ -6929,6 +6929,11 @@ const PESQUISA_COLS_FIXAS=new Set(["id","data da resposta","respondida em","situ
 // Pergunta com mais opções diferentes que isso é tratada como resposta aberta
 // (lista das respostas em vez de tabela de distribuição).
 const PESQUISA_LIMITE_FECHADA=25;
+// Perguntas que NÃO aparecem na aba (pedido do Gustavo em 02/12). Basta tirar
+// da lista pra voltar a mostrar.
+const PESQUISA_PERGUNTAS_OCULTAS=new Set([
+  "Existe alguma dificuldade ou desafio que você gostaria de trabalhar ao longo dessa jornada?",
+]);
 function processPesquisaAnalise(rows){
   const perguntas=[];
   if(rows.length){
@@ -7016,12 +7021,6 @@ function renderPesquisa(){
   // onde as parciais pararam
   const paradas={}; for(const x of porCanal) if(!x.completa){ const k=x.parou||"—"; paradas[k]=(paradas[k]||0)+1; }
   const paradasL=Object.entries(paradas).sort((a,b)=>b[1]-a[1]);
-  // por dia e por campanha
-  const porDia={}, compDia={};
-  for(const x of porCanal){ porDia[x.date]=(porDia[x.date]||0)+1; if(x.completa) compDia[x.date]=(compDia[x.date]||0)+1; }
-  const dias=Object.keys(porDia).sort().reverse();
-  const porCamp={}; for(const x of rows){ porCamp[x.camp]=(porCamp[x.camp]||0)+1; }
-  const camps=Object.entries(porCamp).sort((a,b)=>b[1]-a[1]);
   const chip=(fn,cur,k,l)=>`<button class="btn-pre${cur===k?" on":""}" onclick="${fn}('${k}')">${l}</button>`;
   el.innerHTML=`
     <div class="hdr" style="margin-bottom:12px">
@@ -7038,22 +7037,10 @@ function renderPesquisa(){
       ${kpiCard("Tx de resposta completa",pct(leadsComp,leadsCanal.length),`${leadsComp.toLocaleString("pt-BR")} de ${leadsCanal.length.toLocaleString("pt-BR")} cadastros do período`,"var(--text-strong)")}
       ${kpiCard("Parciais",nParc.toLocaleString("pt-BR"),paradasL.length?`mais paradas em: ${esc(paradasL[0][0])}`:"—","var(--text-strong)")}
     </div>
-    ${P.perguntas.map(quadroPergunta).join("")}
-    <div class="g2" style="align-items:start">
-      <div>
-        <div class="section-lbl">Onde as parciais pararam</div>
-        ${tabela(th("Parou na pergunta")+th("Qtd","right")+th("%","right"),
-          paradasL.map(([k,n])=>tr(td(esc(k))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,nParc),"right"))).join("")||tr(td("Nenhuma parcial no período")))}
-        <div class="section-lbl">Respostas por dia</div>
-        ${tabela(th("Dia")+th("Respostas","right")+th("Completas","right")+th("% completas","right"),
-          dias.map(d=>tr(td(fDateBR(d))+td((porDia[d]||0).toLocaleString("pt-BR"),"right")+td((compDia[d]||0).toLocaleString("pt-BR"),"right")+td(pct(compDia[d]||0,porDia[d]||0),"right"))).join("")||tr(td("Sem dados no período")))}
-      </div>
-      <div>
-        <div class="section-lbl">Respostas por campanha</div>
-        ${tabela(th("Campanha / origem")+th("Respostas","right")+th("%","right"),
-          camps.map(([c,n])=>tr(td(esc(c))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,rows.length),"right"))).join("")||tr(td("Sem dados no período")))}
-      </div>
-    </div>
+    ${P.perguntas.filter(q=>!PESQUISA_PERGUNTAS_OCULTAS.has(q)).map(quadroPergunta).join("")}
+    <div class="section-lbl">Onde as parciais pararam</div>
+    ${tabela(th("Parou na pergunta")+th("Qtd","right")+th("%","right")+th(""),
+      paradasL.map(([k,n])=>tr(td(esc(k))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,nParc),"right")+`<td style="padding:8px 14px;width:28%">${bar(n,paradasL[0][1])}</td>`)).join("")||tr(td("Nenhuma parcial no período")))}
     <div class="foot">och_dez26 · Captação · Pesquisa · Google Sheets</div>`;
 }
 
@@ -8504,7 +8491,12 @@ function resumoMetrics(s,e){
   const aindaWpp=rowsAll.filter(l=>{const g=grupoDaLead(l);return g&&g.noGrupo;}).length;
   const txEntradaWpp=leadsTot>0?(entradasWpp/leadsTot)*100:null;
   const txAindaWpp=leadsTot>0?(aindaWpp/leadsTot)*100:null;
-  return{...per,...qm,leadsTrafego,leadsOrganico,cpl,txConvPg,txConvPgAprox,connectRate,paginaSessions:pag.sessions,paginaFonte:pag.fonte,entradasWpp,txEntradaWpp,aindaWpp,txAindaWpp};
+  // % de resposta da pesquisa (por dia de cadastro, igual à aba-resumo da
+  // planilha): cadastros do período que responderam a pesquisa COMPLETA ÷
+  // cadastros do período.
+  const pesqCompletas=rowsAll.filter(l=>{const x=pesquisaDaLead(l);return x&&x.completa;}).length;
+  const txRespPesquisa=leadsTot>0?(pesqCompletas/leadsTot)*100:null;
+  return{...per,...qm,leadsTrafego,leadsOrganico,cpl,txConvPg,txConvPgAprox,connectRate,paginaSessions:pag.sessions,paginaFonte:pag.fonte,entradasWpp,txEntradaWpp,aindaWpp,txAindaWpp,pesqCompletas,txRespPesquisa};
 }
 // s,e = null → todo o período (all-time)
 function periodTotals(s,e){
@@ -9980,11 +9972,10 @@ function renderResumo(){
       ${row("Custo por cadastro AC Tráfego",c.txt,`🎯 ${fUSD(META_CPL)}`,c.emoji)}
       <div style="height:6px"></div>
       ${row("Cadastros no AC Orgânico",m.leadsOrganico,"","")}
-      ${row("Cadastros no AC Total",m.leads,pctAtingimento!=null?`atingimento: ${fPct(pctAtingimento)}`:"","")}
+      ${row("Cadastros no AC Total",m.leads,"","")}
       <div style="height:10px"></div>
-      ${row("Entraram no grupo (WhatsApp)",(m.entradasWpp||0).toLocaleString("pt-BR"),"dos cadastros do período","")}
-      ${row("% de entrada no grupo",fPctOrDash(m.txEntradaWpp),"entraram ÷ cadastros totais","")}
-      ${row("Ainda no grupo",(m.aindaWpp||0).toLocaleString("pt-BR"),m.txAindaWpp!=null?`${fPct(m.txAindaWpp)} dos cadastros`:"","")}
+      ${row("% de entrada no grupo",fPctOrDash(m.txEntradaWpp),"entraram no WhatsApp ÷ cadastros","")}
+      ${row("% de resposta da pesquisa",fPctOrDash(m.txRespPesquisa),"pesquisa completa ÷ cadastros","")}
       <div style="height:10px"></div>
       ${row("Tx quente",fPctOrDash(m.quentePct),metaP(METAS_RESUMO.quente),metaEmoji(m.quentePct,METAS_RESUMO.quente.val,METAS_RESUMO.quente.higher))}
       ${row("Tx morno",fPctOrDash(m.mornoPct),"","")}
@@ -10018,11 +10009,10 @@ Cadastros no AC Tráfego:\t${m.leadsTrafego}\t${plan?`(plan.: ${plan.leads})`:"(
 Custo por cadastro AC Tráfego:\t${c.txt}\t${c.emoji} (🎯: ${fUSD(META_CPL)})
 
 Cadastros no AC Orgânico:\t${m.leadsOrganico}
-Cadastros no AC Total:\t${m.leads}${pctAtingimento!=null?`\t(atingimento: ${fPct(pctAtingimento)})`:""}
+Cadastros no AC Total:\t${m.leads}
 
-Entraram no grupo (WhatsApp):\t${(m.entradasWpp||0).toLocaleString("pt-BR")}
 % de entrada no grupo:\t${fPctOrDash(m.txEntradaWpp)}
-Ainda no grupo:\t${(m.aindaWpp||0).toLocaleString("pt-BR")}\t(${fPctOrDash(m.txAindaWpp)})
+% de resposta da pesquisa:\t${fPctOrDash(m.txRespPesquisa)}
 
 Tx quente:\t${fPctOrDash(m.quentePct)}
 Tx morno:\t${fPctOrDash(m.mornoPct)}
