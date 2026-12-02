@@ -209,7 +209,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
     <div class="funil-menu" id="funil-menu" style="display:none">
       <div class="funil-opt fopt-active" id="fopt-imersao" onclick="selectFunil('imersao')"><span class="fopt-dot"></span>O Fim do Ciclo</div>
       <div class="funil-opt" id="fopt-dds" onclick="selectFunil('dds')"><span class="fopt-dot"></span>Dicionário de Sintomas</div>
-      <div class="funil-opt" id="fopt-och" onclick="selectFunil('och')"><span class="fopt-dot"></span>och_nov26</div>
+      <div class="funil-opt" id="fopt-och" onclick="selectFunil('och')"><span class="fopt-dot"></span>och_dez26</div>
     </div>
   </div>
 
@@ -1828,7 +1828,7 @@ document.addEventListener("click",()=>{
   const m=document.getElementById("funil-menu");
   if(m) m.style.display="none";
 });
-const FUNIL_NOMES={imersao:"O Fim do Ciclo",dds:"Dicionário de Sintomas",och:"och_nov26"};
+const FUNIL_NOMES={imersao:"O Fim do Ciclo",dds:"Dicionário de Sintomas",och:"och_dez26"};
 function selectFunil(id){
   if(!FUNIL_NOMES[id]) id="imersao";
   const m=document.getElementById("funil-menu"); if(m) m.style.display="none";
@@ -6121,10 +6121,10 @@ window.DDS = {
 })();
 </script>
 <!-- ══════════ fim DDS_HOOK ══════════ -->
-<!-- ══════════ OCH_HOOK — och_nov26 ══════════
-     O painel do och_nov26 é um documento completo e independente (CSS, JS e
+<!-- ══════════ OCH_HOOK — och_dez26 ══════════
+     O painel do och_dez26 é um documento completo e independente (CSS, JS e
      variáveis próprias), guardado inteiro no <template> abaixo. Ao escolher
-     "och_nov26" no seletor, ele é aberto num iframe que ocupa a tela abaixo
+     "och_dez26" no seletor, ele é aberto num iframe que ocupa a tela abaixo
      do cabeçalho — assim nada dele colide com os outros dois projetos. -->
 <style>
 #och-root{display:none;position:fixed;left:0;right:0;bottom:0;top:54px;z-index:15;background:#0a0e17}
@@ -6136,7 +6136,7 @@ body > header.app-hdr .funil-name{white-space:nowrap}
 <template id="och-tpl">
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>och_nov26 — Dashboard</title>
+<title>och_dez26 — Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -6320,6 +6320,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
   <div id="page-anuncios"  class="page"></div>
   <div id="page-metricas"  class="page"></div>
   <div id="page-leads"     class="page"></div>
+  <div id="page-pesquisa"  class="page"></div>
   <div id="page-aquecimento" class="page"></div>
   <div id="page-lembrete"  class="page"></div>
   <div id="page-aulas"     class="page"></div>
@@ -6332,7 +6333,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
 
 <script>
 /* ════════════════════════════════════════════════════════════════════════
-   och_nov26 — Captação de Leads — Dashboard
+   och_dez26 — Captação de Leads — Dashboard
    Fonte de dados: planilha viva do Google Sheets, buscada em tempo real via
    endpoint público do Google Visualization API (gviz) — sem embutir CSV no
    HTML. A planilha precisa estar compartilhada como "qualquer pessoa com o
@@ -6341,7 +6342,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
      • Base leads            → leads reais capturados no funil (quiz, faixa,
        origem via UTM, dados demográficos)
 
-   Adaptado do dashboard do tdo_ago26. Diferenças do och_nov26:
+   Adaptado do dashboard do tdo_ago26. Diferenças do och_dez26:
      • TODOS os valores em DÓLAR — o gasto do Meta Ads é convertido pela
        moeda da conta de anúncios (ver metaSpendToUSD), mesma regra dos
        dashboards do Reto e do FEO.
@@ -6349,7 +6350,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
      • Sem os KPIs "% conhece o Ramon" e "% conhece a Aliança Divergente".
      • Pesquisa de qualificação em espanhol, com 6 perguntas (ver SCORE_COLS).
 
-   Metas do och_nov26 aplicadas em todas as abas de captação de leads
+   Metas do och_dez26 aplicadas em todas as abas de captação de leads
    (Principal, Anúncios, Métricas do tráfego, Leads, Planejado/Realizado e
    Resumo diário). Investimento e Cadastros seguem sem meta própria — o
    comparativo vem do planejamento diário (planoDiario).
@@ -6363,10 +6364,10 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer;fi
 // `const`, justamente pra permitir a troca) e recarrega os dados do zero.
 const FUNIS = {
   och: {
-    key:"och", label:"och_nov26", status:"ativo",
-    // Planilha "Base Dash - OCH".
-    sheetId:"1Dc1YgEaU27yd48ZLcuG8pzneVzf1eERkaoB9IrTAlN0",
-    // Metas do och_nov26 — TODOS os valores monetários em REAL (R$), já com
+    key:"och", label:"och_dez26", status:"ativo",
+    // Planilha "Base Dash - OCH_DEZ26".
+    sheetId:"1Rn1PLW0HPV0ThzsXBo90UxvaPV1ZXqNqbZvuM6wrJrM",
+    // Metas do och_dez26 — TODOS os valores monetários em REAL (R$), já com
     // o imposto da Meta (ver IMPOSTO_META). Por enquanto só existe a meta de
     // custo por lead; as demais ficam val:null = "sem meta definida" (todo o
     // render é null-safe). É só preencher o val quando a meta for definida.
@@ -6395,23 +6396,22 @@ const FUNIS = {
     grupoVipMetas:null,
     // Planejamento de investimento: ainda não definido. Cada item é
     // {date:"AAAA-MM-DD", investimento:<R$>, leads:<n>} (leads só na Captação).
-    // Captação 29/10 → 10/11 (13 dias), R$ 17.999 no total — valores
-    // passados pelo Gustavo em 29/10. "leads" = investimento do dia ÷ meta de
-    // CPL (R$ 8), arredondado.
+    // Planejamento da captação do och_dez26 (passado pelo Gustavo em 02/12):
+    // 29/11 → 08/12 (o último dia vai até 17h), R$ 20.000,00 no total.
+    // Os valores são o "investimento COM imposto" — o mesmo critério do
+    // investimento realizado do painel (gerenciador ÷ 0,8785). No gerenciador
+    // isso equivale a R$ 17.570,00. "leads" = investimento ÷ CPL (R$ 8), arredondado.
     planoDiario:[
-      {date:"2026-10-29", investimento:800.00, leads:100},
-      {date:"2026-10-30", investimento:880.00, leads:110},
-      {date:"2026-10-31", investimento:968.00, leads:121},
-      {date:"2026-11-01", investimento:1065.00, leads:133},
-      {date:"2026-11-02", investimento:1171.00, leads:146},
-      {date:"2026-11-03", investimento:1288.00, leads:161},
-      {date:"2026-11-04", investimento:1417.00, leads:177},
-      {date:"2026-11-05", investimento:1559.00, leads:195},
-      {date:"2026-11-06", investimento:1715.00, leads:214},
-      {date:"2026-11-07", investimento:1886.00, leads:236},
-      {date:"2026-11-08", investimento:2075.00, leads:259},
-      {date:"2026-11-09", investimento:2282.00, leads:285},
-      {date:"2026-11-10", investimento:893.00, leads:112},
+      {date:"2026-11-29", investimento:1387.12, leads:173},
+      {date:"2026-11-30", investimento:1525.84, leads:191},
+      {date:"2026-12-01", investimento:1678.42, leads:210},
+      {date:"2026-12-02", investimento:1846.26, leads:231},
+      {date:"2026-12-03", investimento:2030.89, leads:254},
+      {date:"2026-12-04", investimento:2233.98, leads:279},
+      {date:"2026-12-05", investimento:2457.38, leads:307},
+      {date:"2026-12-06", investimento:2703.11, leads:338},
+      {date:"2026-12-07", investimento:2973.43, leads:372},
+      {date:"2026-12-08", investimento:1163.57, leads:145},
     ],
     planoAquecimento:[],
     planoAquecimentoTotal:0,
@@ -6431,7 +6431,7 @@ const FUNIS_EXTERNOS = [
 // ── Fonte de dados: Google Sheets (planilha viva) ──────────────────────────
 // Todas `let` (não `const`): switchFunil() reatribui pro funil selecionado.
 let SHEET_ID = FUNIS.och.sheetId;
-// Abas que JÁ EXISTEM na planilha do och_nov26.
+// Abas que JÁ EXISTEM na planilha do och_dez26.
 const SHEET_META_NAME = "Base Meta OCH";
 // A aba "Base leads" crua sai da exportação com as colunas desalinhadas (os
 // valores de utm caem em colunas com nome de pergunta). A aba "Base leads
@@ -6441,7 +6441,17 @@ const SHEET_LEADS_NAME = "Base Leads OCH";
 // As respostas da pesquisa de qualificação NÃO vêm na Base leads: têm aba
 // própria, ligada à lead pelo E-MAIL (a coluna "telefone" da pesquisa vem
 // vazia, então o e-mail é a única chave de cruzamento disponível).
-const SHEET_PESQUISA_NAME = null; // och_nov26 não tem pesquisa. Se passar a ter, é só pôr o nome da aba aqui.
+// Grupos de WhatsApp: uma linha por pessoa em cada grupo (Telefone, Grupo,
+// Situação "No grupo"/"Saiu", Entrou em, Saiu em, E-mail…). É cruzada com a
+// Base Leads pra saber quais CADASTROS entraram no grupo — mesma lógica da
+// aba-resumo "Entrada nos grupos" da planilha (por dia de cadastro). Aparece
+// no Resumo diário. A aba "Entrada nos grupos" é só um resumo e não é lida.
+const SHEET_GRUPOS_NAME = "Grupos";
+// Pesquisa do och_dez26: vai só pra aba de análise "Pesquisa" (sub-aba da
+// Captação). NÃO usa o esquema de score/faixas do modelo (SHEET_PESQUISA_NAME,
+// que segue desligado) — a aba nova lê cada coluna de pergunta sozinha.
+const SHEET_PESQUISA_ANALISE_NAME = "Pesquisa";
+const SHEET_PESQUISA_NAME = null; // och_dez26 não tem pesquisa. Se passar a ter, é só pôr o nome da aba aqui.
 
 // Mídia do Aquecimento — mesmas colunas que as demais abas de etapa, com
 // "Account Name" no export, então a conversão pra dólar lê a moeda da conta
@@ -6450,25 +6460,25 @@ const SHEET_PESQUISA_NAME = null; // och_nov26 não tem pesquisa. Se passar a te
 // Abas ainda inexistentes neste lançamento. `null` = o dashboard NEM TENTA
 // buscar (sem erro no console, sem espera); é só trocar o null pelo nome da
 // aba quando ela for criada que a seção correspondente liga sozinha.
-const SHEET_AQUECIMENTO_NAME = null; // ainda não existe no och_nov26 (antes: "Base aquecimento")
+const SHEET_AQUECIMENTO_NAME = null; // ainda não existe no och_dez26 (antes: "Base aquecimento")
 // Mídia do Lembrete, com "Account Name" no export — a conversão pra dólar lê
 // a moeda da conta em vez de assumir MXN (ver metaSpendToUSD). A exportação
 // traz ainda uma coluna a mais, "Cost per Inline Link Click", que o dashboard
 // ignora de propósito: o CPC é recalculado aqui a partir de gasto ÷ cliques,
 // pra ficar consistente com o de todas as outras abas.
-const SHEET_LEMBRETE_NAME = null; // ainda não existe no och_nov26 (antes: "Base lembrete")
+const SHEET_LEMBRETE_NAME = null; // ainda não existe no och_dez26 (antes: "Base lembrete")
 // Mídia das Aulas — as 3 aulas vivem na mesma aba, separadas pelo nome da
 // campanha (ver aulaNumberFromCampaign, que lê "aula01"/"aula 1" do nome).
-const SHEET_AULAS_NAME = null; // ainda não existe no och_nov26 (antes: "Base Aulas")
+const SHEET_AULAS_NAME = null; // ainda não existe no och_dez26 (antes: "Base Aulas")
 // Mídia do Grupo VIP — mesmas colunas das demais etapas, com "Account Name".
-const SHEET_GRUPO_VIP_NAME = null; // ainda não existe no och_nov26 (antes: "Grupo VIP")
+const SHEET_GRUPO_VIP_NAME = null; // ainda não existe no och_dez26 (antes: "Grupo VIP")
 // Carrinho: só DUAS abas — mídia da etapa e vendas do checkout. Não existe
-// etapa de fichas de interesse no och_nov26.
-const SHEET_CARRINHO_META_NAME = null; // ainda não existe no och_nov26 (antes: "Base Carrinho")   // mídia (tráfego) do carrinho
-const SHEET_CARRINHO_VENDAS_NAME = null; // ainda não existe no och_nov26 (antes: "Base Vendas")   // vendas (webhook do checkout)
+// etapa de fichas de interesse no och_dez26.
+const SHEET_CARRINHO_META_NAME = null; // ainda não existe no och_dez26 (antes: "Base Carrinho")   // mídia (tráfego) do carrinho
+const SHEET_CARRINHO_VENDAS_NAME = null; // ainda não existe no och_dez26 (antes: "Base Vendas")   // vendas (webhook do checkout)
 const SHEET_LIVES_CAPTACAO_NAME = null;    // "Base Meta - lives captação"
 // Dados de página (GA4) — alimentam Connect Rate e Tx conv Pg cadastro.
-const SHEET_GA4_NAME = null; // ainda não existe no och_nov26 (antes: "Base GA4")
+const SHEET_GA4_NAME = null; // ainda não existe no och_dez26 (antes: "Base GA4")
 
 // ── Fonte do "denominador de página" ──────────────────────────────────────
 // Connect Rate e Tx conv Pg cadastro precisam de um número de "quantas
@@ -6515,7 +6525,7 @@ async function fetchSheetCSVOpt(sheetName, timeoutMs=20000){
 
 // ── Metas/planejamento do funil ativo ───────────────────────────────────────
 // Todas `let`: switchFunil() reatribui pra copiar os dados do FUNIS[key]
-// selecionado. O valor inicial vem do funil default (och_nov26).
+// selecionado. O valor inicial vem do funil default (och_dez26).
 let META_CPL = FUNIS.och.metaCpl;
 let METAS_RESUMO = FUNIS.och.metasResumo;
 let AQUECIMENTO_METAS = FUNIS.och.aquecimentoMetas;
@@ -6735,7 +6745,7 @@ function parseNum(s){
   return neg?-v:v;
 }
 
-// ── Moeda: o och_nov26 inteiro fala REAL (R$) ─────────────────────────────
+// ── Moeda: o och_dez26 inteiro fala REAL (R$) ─────────────────────────────
 // A conta de anúncios é em BRL, então não há conversão. Sobre o gasto da Meta
 // incide o imposto de 12,15% (mesma regra dos outros projetos do index.html):
 // o imposto é calculado "por dentro": o valor do gerenciador é DIVIDIDO por
@@ -6833,7 +6843,7 @@ function toISOLead(s){
     return {ms,date:msToISO(ms-3*60*60*1000)};
   }
   // Formato "YYYY-MM-DD HH:MM:SS" (com espaço, sem "T" nem fuso) — é como a
-  // Base leads do och_nov26 grava "Fecha de creación". Já vem na hora local
+  // Base leads do och_dez26 grava "Fecha de creación". Já vem na hora local
   // da conta, então NÃO leva o -3h que o ramo ISO-UTC acima aplica.
   const isoLocal=str.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/);
   if(isoLocal){
@@ -6860,7 +6870,194 @@ function toISOLead(s){
   return {ms,date:msToISO(ms)};
 }
 
-// ── Data/hora da lead no och_nov26 (fuso de Brasília) ──────────────────────
+// ── Chaves de cruzamento por telefone/e-mail ─────────────────────────────
+// O telefone do WhatsApp muitas vezes vem SEM o 9 do celular
+// ("558193233130") enquanto o cadastro tem ("5581993233130"). A chave usa
+// DDD + os 8 últimos dígitos, que é igual nos dois formatos.
+function chaveTel(t){
+  let d=String(t||"").replace(/\D/g,"");
+  if(d.length>=12&&d.startsWith("55")) d=d.slice(2);
+  if(d.length===11&&d[2]==="9") d=d.slice(0,2)+d.slice(3);
+  return d.length>=10?d.slice(-10):"";
+}
+// Data/hora em "dd/mm/aaaa HH:MM" ou "dd/mm/aaaa, HH:MM:SS" JÁ no horário de
+// Brasília (Grupos e Pesquisa vêm assim — não levam o −3h das leads).
+function dataHoraBRLocal(v){
+  const m=String(v||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if(!m) return null;
+  const ms=Date.UTC(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+  return {ms,date:msToISO(ms)};
+}
+
+// ── Grupos de WhatsApp ────────────────────────────────────────────────────
+// Junta as linhas por pessoa (a mesma pessoa pode estar em mais de um grupo,
+// ou ter saído e voltado): entrou = primeira entrada; noGrupo = está em pelo
+// menos um grupo agora. Índices por e-mail e por chave de telefone.
+function processGrupos(rows){
+  const porEmail={}, porTel={}, pessoas=[];
+  for(const r of rows){
+    const email=normalizeEmail(r["E-mail"]||r["Email"]||"");
+    const tel=chaveTel(r["Telefone"]||"");
+    if(!email&&!tel) continue;
+    const ent=dataHoraBRLocal(r["Entrou em"]);
+    const noGrupo=String(r["Situação"]||"").trim().toLowerCase()==="no grupo";
+    let p=(email&&porEmail[email])||(tel&&porTel[tel]);
+    if(!p){ p={email,tel,entrouMs:null,entrouDate:null,noGrupo:false}; pessoas.push(p); }
+    if(ent&&(p.entrouMs==null||ent.ms<p.entrouMs)){ p.entrouMs=ent.ms; p.entrouDate=ent.date; }
+    if(noGrupo) p.noGrupo=true;
+    if(email){ p.email=p.email||email; porEmail[email]=p; }
+    if(tel){ p.tel=p.tel||tel; porTel[tel]=p; }
+  }
+  return {porEmail,porTel,pessoas};
+}
+// Pessoa do grupo correspondente a uma lead (ou null se não entrou).
+function grupoDaLead(l){
+  const G=S.grupos; if(!G) return null;
+  return (l.email&&G.porEmail[l.email])||G.porTel[chaveTel(l.phone)]||null;
+}
+
+// ── Pesquisa (aba de análise) ─────────────────────────────────────────────
+// Uma resposta por pessoa (por e-mail/telefone): se a pessoa tem mais de uma
+// linha, vale a Completa; entre iguais, a mais recente. Data = "Respondida
+// em" (já no horário de Brasília). Toda coluna fora de PESQUISA_COLS_FIXAS é
+// uma pergunta e ganha um quadro próprio — pergunta nova aparece sozinha.
+// Canal e campanha vêm da lead correspondente na Base Leads (a aba Pesquisa
+// não tem UTM).
+const PESQUISA_COLS_FIXAS=new Set(["id","data da resposta","respondida em","situação","situacao","parou na pergunta",
+  "nome","email","e-mail","telefone","event_id","created_at","data do cadastro",
+  "utm_source","utm_campaign","utm_medium","utm_content","utm_term","fbclid","gclid","url","referrer"]);
+// Pergunta com mais opções diferentes que isso é tratada como resposta aberta
+// (lista das respostas em vez de tabela de distribuição).
+const PESQUISA_LIMITE_FECHADA=25;
+function processPesquisaAnalise(rows){
+  const perguntas=[];
+  if(rows.length){
+    for(const k of Object.keys(rows[0])){
+      if(k&&!PESQUISA_COLS_FIXAS.has(k.trim().toLowerCase())) perguntas.push(k);
+    }
+  }
+  const porPessoa=new Map(), out=[];
+  for(const r of rows){
+    const dt=dataHoraBRLocal(r["Respondida em"])||dataHoraBRLocal(r["Data da Resposta"]);
+    if(!dt) continue;
+    const email=normalizeEmail(r["E-mail"]||r["Email"]||"");
+    const tel=chaveTel(r["Telefone"]||"");
+    const completa=String(r["Situação"]||"").trim().toLowerCase()==="completa";
+    const resp={}; for(const q of perguntas) resp[q]=String(r[q]??"").trim();
+    const x={date:dt.date,ms:dt.ms,email,tel,nome:String(r["Nome"]||"").trim(),completa,
+      parou:String(r["Parou na pergunta"]||"").trim(),resp};
+    const k=email?"e:"+email:(tel?"t:"+tel:"id:"+(r["ID"]||out.length));
+    const ant=porPessoa.get(k);
+    if(!ant){ porPessoa.set(k,x); out.push(x); continue; }
+    const melhor=(x.completa&&!ant.completa)||(x.completa===ant.completa&&x.ms>ant.ms);
+    if(melhor){ Object.assign(ant,x); }
+  }
+  return {perguntas, rows:out};
+}
+// Lead (Base Leads) de uma resposta — pra canal e campanha.
+function leadDaResposta(x){
+  if(!S._leadIdx||S._leadIdxN!==S.leadsRows.length){
+    const e={},t={};
+    for(const l of S.leadsRows){ if(l.email&&!e[l.email])e[l.email]=l; const k=chaveTel(l.phone); if(k&&!t[k])t[k]=l; }
+    S._leadIdx={e,t}; S._leadIdxN=S.leadsRows.length;
+  }
+  return (x.email&&S._leadIdx.e[x.email])||(x.tel&&S._leadIdx.t[x.tel])||null;
+}
+// A lead respondeu a pesquisa por completo?
+function pesquisaDaLead(l){
+  const P=S.pesquisaAnalise; if(!P) return null;
+  if(!P._idx){ const e={},t={}; for(const x of P.rows){ if(x.email)e[x.email]=x; if(x.tel)t[x.tel]=x; } P._idx={e,t}; }
+  return (l.email&&P._idx.e[l.email])||P._idx.t[chaveTel(l.phone)]||null;
+}
+function setPesqCanal(c){ S.pesqCanal=c; renderPesquisa(); }
+function setPesqSit(c){ S.pesqSit=c; renderPesquisa(); }
+function renderPesquisa(){
+  const el=document.getElementById("page-pesquisa"); if(!el) return;
+  const P=S.pesquisaAnalise||{perguntas:[],rows:[]};
+  const st=S.startDate, en=S.endDate, canal=S.pesqCanal||"todos", sit=S.pesqSit||"todas";
+  const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  // respostas do período (pela data da resposta), já com canal/campanha da lead
+  const nomeCampId={}; for(const m of S.metaRows||[]) if(m.campId&&!nomeCampId[m.campId]) nomeCampId[m.campId]=m.campName;
+  const noPeriodo=P.rows.filter(x=>(!st||x.date>=st)&&(!en||x.date<=en)).map(x=>{
+    const l=leadDaResposta(x);
+    return {...x, canal:l?l.channel:"semCadastro", camp:l?(l.channel==="organico"?`Orgânico · ${l.utmSource}`:(l.campName||SEM_UTM_LABEL)):"Sem cadastro na Base Leads"};
+  });
+  const porCanal=canal==="todos"?noPeriodo:noPeriodo.filter(x=>x.canal===canal);
+  const rows=sit==="todas"?porCanal:porCanal.filter(x=>sit==="completas"?x.completa:!x.completa);
+  const nComp=porCanal.filter(x=>x.completa).length, nParc=porCanal.length-nComp;
+  // Tx de resposta por DIA DE CADASTRO (igual à aba-resumo da planilha): dos
+  // cadastros do período, quantos responderam a pesquisa completa.
+  const leadsPer=leadsInRange(st,en);
+  const leadsCanal=canal==="todos"?leadsPer:leadsPer.filter(l=>l.channel===canal);
+  const leadsComp=leadsCanal.filter(l=>{const x=pesquisaDaLead(l);return x&&x.completa;}).length;
+  const pct=(n,d)=>d>0?fPct(n/d*100):"—";
+  const bar=(n,d)=>`<div style="height:6px;border-radius:3px;background:#60a5fa;width:${d>0?Math.max(2,n/d*100):0}%;opacity:.85"></div>`;
+  const th=(t,al="left")=>`<th style="padding:9px 14px;text-align:${al};font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--hint)">${t}</th>`;
+  const td=(t,al="left",extra="")=>`<td style="padding:8px 14px;text-align:${al};font-size:12px;${al==="right"?"font-family:'JetBrains Mono',monospace;":""}${extra}">${t}</td>`;
+  const tabela=(head,body)=>`<div class="cc" style="padding:0;overflow-x:auto;margin-bottom:16px"><table style="width:100%;border-collapse:collapse"><thead><tr style="border-bottom:1px solid var(--border)">${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const tr=cells=>`<tr style="border-bottom:1px solid rgba(255,255,255,.04)">${cells}</tr>`;
+  const quadroPergunta=(q,i)=>{
+    const cont={}; let respondidas=0;
+    for(const x of rows){ const v=x.resp[q]; if(!v) continue; respondidas++; cont[v]=(cont[v]||0)+1; }
+    const itens=Object.entries(cont).sort((a,b)=>b[1]-a[1]);
+    const aberta=itens.length>PESQUISA_LIMITE_FECHADA;
+    const tit=`<div class="section-lbl">${i+1}. ${esc(q)} <span style="text-transform:none;letter-spacing:0;color:var(--hint);font-weight:400">· ${respondidas.toLocaleString("pt-BR")} resposta(s)${aberta?" · pergunta aberta — mais recentes primeiro":""}</span></div>`;
+    if(!itens.length) return tit+`<div class="cc" style="margin-bottom:16px;color:var(--hint);font-size:12px">Nenhuma resposta no período.</div>`;
+    if(aberta){
+      const todas=rows.filter(x=>x.resp[q]).sort((a,b)=>b.ms-a.ms);
+      const n=S.pesqAbertaN||20, lst=todas.slice(0,n);
+      return tit+tabela(th("Data")+th("Nome")+th("Resposta"),
+        lst.map(x=>tr(td(fDateBR(x.date),"left","white-space:nowrap;color:var(--hint)")+td(esc(x.nome||"—"),"left","white-space:nowrap")+td(esc(x.resp[q]),"left","line-height:1.5"))).join(""))+
+        (todas.length>n?`<div style="margin:-8px 0 16px"><button class="btn-pre" onclick="S.pesqAbertaN=${n+30};renderPesquisa()">ver mais 30 (mostrando ${n} de ${todas.length.toLocaleString("pt-BR")})</button></div>`:"");
+    }
+    return tit+tabela(th("Resposta")+th("Qtd","right")+th("%","right")+th(""),
+      itens.map(([v,n])=>tr(td(esc(v))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,respondidas),"right")+`<td style="padding:8px 14px;width:28%">${bar(n,itens[0][1])}</td>`)).join(""));
+  };
+  // onde as parciais pararam
+  const paradas={}; for(const x of porCanal) if(!x.completa){ const k=x.parou||"—"; paradas[k]=(paradas[k]||0)+1; }
+  const paradasL=Object.entries(paradas).sort((a,b)=>b[1]-a[1]);
+  // por dia e por campanha
+  const porDia={}, compDia={};
+  for(const x of porCanal){ porDia[x.date]=(porDia[x.date]||0)+1; if(x.completa) compDia[x.date]=(compDia[x.date]||0)+1; }
+  const dias=Object.keys(porDia).sort().reverse();
+  const porCamp={}; for(const x of rows){ porCamp[x.camp]=(porCamp[x.camp]||0)+1; }
+  const camps=Object.entries(porCamp).sort((a,b)=>b[1]-a[1]);
+  const chip=(fn,cur,k,l)=>`<button class="btn-pre${cur===k?" on":""}" onclick="${fn}('${k}')">${l}</button>`;
+  el.innerHTML=`
+    <div class="hdr" style="margin-bottom:12px">
+      <div>
+        <div class="hdr-title">Pesquisa</div>
+        <div class="hdr-sub">aba "${SHEET_PESQUISA_ANALISE_NAME}" · respostas de ${fDateBR(st)} a ${fDateBR(en)} · uma resposta por pessoa</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span style="font-size:11px;color:var(--hint);width:60px">Canal:</span>${chip("setPesqCanal",canal,"todos","Total")}${chip("setPesqCanal",canal,"trafego","Tráfego")}${chip("setPesqCanal",canal,"organico","Orgânico")}</div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><span style="font-size:11px;color:var(--hint);width:60px">Situação:</span>${chip("setPesqSit",sit,"todas","Todas")}${chip("setPesqSit",sit,"completas","Completas")}${chip("setPesqSit",sit,"parciais","Parciais")}</div>
+    <div class="g4" style="margin-bottom:16px">
+      ${kpiCard("Respostas no período",porCanal.length.toLocaleString("pt-BR"),`${nComp.toLocaleString("pt-BR")} completas · ${nParc.toLocaleString("pt-BR")} parciais`,"var(--text-strong)")}
+      ${kpiCard("% completas",pct(nComp,porCanal.length),"completas ÷ respostas","var(--text-strong)")}
+      ${kpiCard("Tx de resposta completa",pct(leadsComp,leadsCanal.length),`${leadsComp.toLocaleString("pt-BR")} de ${leadsCanal.length.toLocaleString("pt-BR")} cadastros do período`,"var(--text-strong)")}
+      ${kpiCard("Parciais",nParc.toLocaleString("pt-BR"),paradasL.length?`mais paradas em: ${esc(paradasL[0][0])}`:"—","var(--text-strong)")}
+    </div>
+    ${P.perguntas.map(quadroPergunta).join("")}
+    <div class="g2" style="align-items:start">
+      <div>
+        <div class="section-lbl">Onde as parciais pararam</div>
+        ${tabela(th("Parou na pergunta")+th("Qtd","right")+th("%","right"),
+          paradasL.map(([k,n])=>tr(td(esc(k))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,nParc),"right"))).join("")||tr(td("Nenhuma parcial no período")))}
+        <div class="section-lbl">Respostas por dia</div>
+        ${tabela(th("Dia")+th("Respostas","right")+th("Completas","right")+th("% completas","right"),
+          dias.map(d=>tr(td(fDateBR(d))+td((porDia[d]||0).toLocaleString("pt-BR"),"right")+td((compDia[d]||0).toLocaleString("pt-BR"),"right")+td(pct(compDia[d]||0,porDia[d]||0),"right"))).join("")||tr(td("Sem dados no período")))}
+      </div>
+      <div>
+        <div class="section-lbl">Respostas por campanha</div>
+        ${tabela(th("Campanha / origem")+th("Respostas","right")+th("%","right"),
+          camps.map(([c,n])=>tr(td(esc(c))+td(n.toLocaleString("pt-BR"),"right")+td(pct(n,rows.length),"right"))).join("")||tr(td("Sem dados no período")))}
+      </div>
+    </div>
+    <div class="foot">och_dez26 · Captação · Pesquisa · Google Sheets</div>`;
+}
+
+// ── Data/hora da lead no och_dez26 (fuso de Brasília) ──────────────────────
 // O "created_at" da Base Leads OCH é gravado em UTC (fuso 0), ex.:
 // "2026-10-29T20:38:27.061239+00:00". A conta de anúncios e o dashboard
 // trabalham no horário de Brasília (UTC-3), então toda lead é convertida
@@ -7209,11 +7406,11 @@ function extractNamePrefix(s){
 // resposta vale uma pontuação, a soma das 6 é o score e o score cai numa das
 // 4 faixas (A/B/C/D) pelos cortes de FAIXA_CORTES.
 //
-// A tabela de pontos e os cortes abaixo são os oficiais do och_nov26.
+// A tabela de pontos e os cortes abaixo são os oficiais do och_dez26.
 // SCORE_TABELA_PRONTA confere sozinha se não ficou nenhum buraco: se algum
 // ponto ou corte virar null, o dashboard para de classificar e mostra "—" em
 // toda métrica de faixa, em vez de contar todo mundo como não-classificado
-// (a Base leads do och_nov26 não tem coluna "faixa" pronta pra servir de
+// (a Base leads do och_dez26 não tem coluna "faixa" pronta pra servir de
 // fallback).
 //
 // As chaves são as respostas JÁ NORMALIZADAS (minúscula, sem acento, sem
@@ -7316,7 +7513,7 @@ const PESQUISA_COLS = { email:"email", criadoEm:"Criado em" };
 // guarda a mais antiga) e a lead real sumiria do período.
 // Vale pra Base leads e pra Base pesquisa. Para ver a base inteira de novo,
 // basta apagar o valor (deixar em null).
-const DATA_INICIO_CAPTACAO = null; // och_nov26: base começa no lançamento, sem corte
+const DATA_INICIO_CAPTACAO = null; // och_dez26: base começa no lançamento, sem corte
 function antesDaCaptacao(dataISO){
   return !!DATA_INICIO_CAPTACAO && !!dataISO && dataISO < DATA_INICIO_CAPTACAO;
 }
@@ -7337,7 +7534,7 @@ function pontosResposta(chave,resposta){
   const alias=SCORE_ALIASES[n];
   return alias!==undefined?tabela[alias]:undefined;
 }
-// Cortes oficiais das faixas do och_nov26. Limite INFERIOR inclusivo,
+// Cortes oficiais das faixas do och_dez26. Limite INFERIOR inclusivo,
 // superior exclusivo — é isso que garante que cada lead caia em uma única
 // faixa, sem sobreposição nas bordas (score 225 exato é A, nunca B).
 // Amplitude possível do score: 98,82 (pior resposta em tudo) a 358,71.
@@ -7491,7 +7688,7 @@ function stageMetrics(rows){
 }
 
 // ── Carrinho: vendas (Base Vendas) ──────────────────────────────────────────
-// O och_nov26 NÃO tem etapa de fichas de interesse. O carrinho aqui é só
+// O och_dez26 NÃO tem etapa de fichas de interesse. O carrinho aqui é só
 // TRÁFEGO (aba "Base Carrinho", a mídia da etapa) e VENDA (aba "Base Vendas",
 // a exportação do checkout da Hotmart). A venda já chega com a própria
 // atribuição nos campos de origem do checkout — não existe mais o casamento
@@ -7541,7 +7738,7 @@ function getCol(r,...alts){
 // (MXN, USD, BRL…) numa coluna e a moeda em outra. As taxas são as MESMAS da
 // conversão do investimento (metaSpendToUSD) — se uma mudar, muda a outra.
 function vendaValorUSD(valor,moeda){
-  // och_nov26: vendas em R$, sem conversão.
+  // och_dez26: vendas em R$, sem conversão.
   return valor||0;
 }
 // Fuso usado pra transformar o timestamp da venda em DATA. O webhook manda
@@ -7677,7 +7874,7 @@ function processCarrinhoVendas(rowsRaw){
 //  • /mdi-obrigado-forms-newls → pesquisa, acessada só DEPOIS do cadastro
 // Comparação normalizada (sem barra final e sem querystring) pra não
 // escapar por causa de "/mdi-obrigado-forms-newls/" ou "?email=...".
-// Paths do och_nov26:
+// Paths do och_dez26:
 //   • página de captura  → /mdi-2026-setp-captura-v1/  (é a que CONTA; é o
 //     único "Page Path" que aparece na Base GA4 hoje)
 //   • página de obrigado → /mdi-obrigado-forms-newls/  (a pesquisa, acessada
@@ -7690,7 +7887,7 @@ const GA4_PATHS_EXCLUIDOS = ["/mdi-obrigado-forms-newls"];
 // verdade ("/mdi-2026-setp-captura-v1/"). Sem esta ponte a tabela por página
 // mostraria as sessões de um lado com 0 cadastros e os cadastros do outro com
 // 0 sessões, e a conversão por página ficaria zerada nas duas linhas.
-// och_nov26: a ponte jun-v6→setp-v1 era específica das páginas do och_nov26.
+// och_dez26: a ponte jun-v6→setp-v1 era específica das páginas do och_dez26.
 // Lançamento novo começa sem apelidos; acrescente aqui se reaparecer o caso.
 const GA4_PATH_ALIASES = {
 };
@@ -7830,6 +8027,14 @@ async function loadData(){
       fetchSheetCSV(SHEET_LEADS_NAME),
       fetchSheetCSVOpt(SHEET_PESQUISA_NAME),
     ]);
+    // Entradas no WhatsApp e Pesquisa: opcionais — se a aba falhar, o resto
+    // do painel carrega normalmente e só essas partes ficam vazias.
+    const [entradasCsv, pesqAnaliseCsv] = await Promise.all([
+      fetchSheetCSVOpt(SHEET_GRUPOS_NAME).catch(e=>{console.warn(e);return "";}),
+      fetchSheetCSVOpt(SHEET_PESQUISA_ANALISE_NAME).catch(e=>{console.warn(e);return "";}),
+    ]);
+    S.grupos = processGrupos(parseRows(parseCSVText(entradasCsv)));
+    S.pesquisaAnalise = processPesquisaAnalise(parseRows(parseCSVText(pesqAnaliseCsv)));
     const metaRowsRaw = parseRows(parseCSVText(metaCsv));
     const leadsRowsRaw = parseRows(parseCSVText(leadsCsv));
     const pesquisaByEmail = processPesquisa(parseRows(parseCSVText(pesquisaCsv)));
@@ -8291,7 +8496,15 @@ function resumoMetrics(s,e){
   // custo/lead "oficial" da meta é sobre os cadastros de tráfego — não o
   // blended (que dilui com orgânico, hoje sempre 0 leads).
   const cpl=leadsTrafego>0?per.spend/leadsTrafego:null;
-  return{...per,...qm,leadsTrafego,leadsOrganico,cpl,txConvPg,txConvPgAprox,connectRate,paginaSessions:pag.sessions,paginaFonte:pag.fonte};
+  // Entrada no grupo de WhatsApp, por DIA DE CADASTRO (igual à aba-resumo
+  // "Entrada nos grupos"): dos cadastros do período, quantos entraram no
+  // grupo (em qualquer data) e quantos continuam lá.
+  const leadsTot=rowsAll.length;
+  const entradasWpp=rowsAll.filter(l=>grupoDaLead(l)).length;
+  const aindaWpp=rowsAll.filter(l=>{const g=grupoDaLead(l);return g&&g.noGrupo;}).length;
+  const txEntradaWpp=leadsTot>0?(entradasWpp/leadsTot)*100:null;
+  const txAindaWpp=leadsTot>0?(aindaWpp/leadsTot)*100:null;
+  return{...per,...qm,leadsTrafego,leadsOrganico,cpl,txConvPg,txConvPgAprox,connectRate,paginaSessions:pag.sessions,paginaFonte:pag.fonte,entradasWpp,txEntradaWpp,aindaWpp,txAindaWpp};
 }
 // s,e = null → todo o período (all-time)
 function periodTotals(s,e){
@@ -8563,6 +8776,7 @@ const SUB_TABS_CAPTACAO=[
   ["anuncios","◈ Campanhas e anúncios"],
   ["metricas","📶 Métricas do Tráfego"],
   ["leads","🎯 Análise qualificação"],
+  ["pesquisa","🧾 Pesquisa"],
 ].filter(([k])=>k!=="leads"||PESQUISA_ATIVA); // sem pesquisa, a aba de qualificação some
 const SUB_TABS_CARRINHO=[
   ["principal","⊞ Principal"],
@@ -8574,7 +8788,7 @@ const SUB_TABS_CARRINHO=[
 // trocar. Funil sem sheetId ainda aparece com bolinha/status "sem
 // planilha" em vez da cor normal.
 // Seletor de projeto. Lista os projetos do index.html (FUNIS_EXTERNOS) e o
-// och_nov26. Dentro do index (iframe) o seletor que aparece é o do próprio
+// och_dez26. Dentro do index (iframe) o seletor que aparece é o do próprio
 // index, então este fica escondido (classe "embutido" no <html>); aberto
 // sozinho, clicar num projeto externo leva pro index.html já nele.
 const EMBUTIDO = (()=>{ try{ return window.parent!==window && typeof window.parent.selectFunil==="function"; }catch(e){ return false; } })();
@@ -9180,7 +9394,7 @@ function renderPrincipal(){
   el.innerHTML=`
     <div class="hdr" style="margin-bottom:6px">
       <div>
-        <div class="hdr-title">och_nov26 — Captação de Leads</div>
+        <div class="hdr-title">och_dez26 — Captação de Leads</div>
         <div class="hdr-sub">atualizado em: ${S.updated||"—"}${daily.length>0?` · ${daily.length} dias no período`:""} · canal: ${chLabel} · temperatura: ${tempLabel}</div>
       </div>
       <div style="display:flex;align-items:center;gap:16px">${statusLegend()}</div>
@@ -9289,7 +9503,7 @@ function renderPrincipal(){
     <div style="font-size:10px;color:var(--hint);margin:-2px 0 6px">Enquanto o GA4 não está configurado, dá pra digitar as sessões de cada página direto na coluna. O valor digitado fica em amarelo e manda na conversão da linha e no total; apagar o campo devolve o número do GA4. É só desta sessão do navegador — recarregou, zera.</div>
 
     ${daily.length===0?`<div class="err" style="margin-top:12px">Nenhum dado no período selecionado.</div>`:""}
-    <div class="foot">och_nov26 · Captação · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Captação · Google Sheets</div>`;
   restoreStageFocus(_fid);
   requestAnimationFrame(()=>{
     if(ch!=="organico"){
@@ -9576,7 +9790,7 @@ function renderAnuncios(){
         <pre style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);white-space:pre-wrap;line-height:1.9;margin:0;user-select:all">${adResumoText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
       </div>
     </div>`:""}
-    <div class="foot">och_nov26 · Captação · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Captação · Google Sheets</div>`;
 }
 
 // ── Render: Leads (Qualidade) ──────────────────────────────────────────────
@@ -9666,7 +9880,7 @@ function renderLeads(){
       ${demoBlock(SCORE_LABELS.tecnica,"tecnica",SCORE_COLS.tecnica)}
       ${demoBlock(SCORE_LABELS.renda,"renda",SCORE_COLS.renda)}
     </div>
-    <div class="foot">och_nov26 · Captação · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Captação · Google Sheets</div>`;
 }
 
 // ── Render: Resumo diário ──────────────────────────────────────────────────
@@ -9693,15 +9907,19 @@ function renderResumo(){
   const ontem=resumoMetrics(yest,yest);
   const hojeRaw=resumoMetrics(today,today);
   const isManual=S.manualSpendHoje!==null;
+  // Investimento de hoje digitado à mão: é o valor do GERENCIADOR (sem
+  // imposto), como nos outros projetos do index — o painel aplica o imposto
+  // (÷ 0,8785) antes de usar, igual ao que faz com a Base Meta.
+  const manualComImposto=isManual?metaSpendToUSD(S.manualSpendHoje):null;
 
   const hoje=isManual
-    ? {...hojeRaw, spend:S.manualSpendHoje,
-        cpl:hojeRaw.leadsTrafego>0?S.manualSpendHoje/hojeRaw.leadsTrafego:null}
+    ? {...hojeRaw, spend:manualComImposto,
+        cpl:hojeRaw.leadsTrafego>0?manualComImposto/hojeRaw.leadsTrafego:null}
     : hojeRaw;
 
   let tot=resumoMetrics(null,null);
   if(isManual){
-    const adjSpend=tot.spend-hojeRaw.spend+S.manualSpendHoje;
+    const adjSpend=tot.spend-hojeRaw.spend+manualComImposto;
     tot={...tot, spend:adjSpend,
       cpl:tot.leadsTrafego>0?adjSpend/tot.leadsTrafego:null};
   }
@@ -9734,14 +9952,16 @@ function renderResumo(){
     return `<div style="display:grid;grid-template-columns:220px 1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);align-items:center">
       <span style="color:var(--muted);font-size:12px">Investimento</span>
       <input id="manual-spend-input"
-        value="${isManual?(hoje.spend||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}"
-        placeholder="${fUSD(hojeRaw.spend)}"
+        value="${isManual?(S.manualSpendHoje||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}"
+        placeholder="${fUSD(hojeRaw.spend*(1-IMPOSTO_META))}"
+        title="Digite o valor do gerenciador (sem imposto) — o painel aplica o imposto"
         inputmode="decimal"
         oninput="setManualSpendHoje(this.value)"
         onkeydown="if(event.key==='Enter')this.blur()"
         style="font-family:'JetBrains Mono',monospace;font-size:13px;color:${isManual?'#fbbf24':'var(--text-strong)'};background:transparent;border:none;border-bottom:1px solid ${isManual?'rgba(251,191,36,.4)':'rgba(255,255,255,.15)'};outline:none;padding:2px 0;width:100%"/>
       <span style="font-size:11px;min-width:90px;text-align:right">
         ${isManual?`<button onclick="clearManualSpendHoje()" style="font-size:10px;padding:3px 9px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;border-radius:5px;cursor:pointer;font-family:'DM Sans',sans-serif">↩ Restaurar</button>`:""}
+        ${isManual?`<div style="font-size:10px;color:#fbbf24;margin-top:3px">c/ imposto: ${fUSD(manualComImposto)}</div>`:`<div style="font-size:10px;color:var(--hint);margin-top:3px">digite o valor do gerenciador</div>`}
         ${plan?`<div style="font-size:10px;color:var(--hint);margin-top:3px">plan.: ${fUSD(plan.investimento)}</div>`:""}
       </span>
     </div>`;
@@ -9761,6 +9981,10 @@ function renderResumo(){
       <div style="height:6px"></div>
       ${row("Cadastros no AC Orgânico",m.leadsOrganico,"","")}
       ${row("Cadastros no AC Total",m.leads,pctAtingimento!=null?`atingimento: ${fPct(pctAtingimento)}`:"","")}
+      <div style="height:10px"></div>
+      ${row("Entraram no grupo (WhatsApp)",(m.entradasWpp||0).toLocaleString("pt-BR"),"dos cadastros do período","")}
+      ${row("% de entrada no grupo",fPctOrDash(m.txEntradaWpp),"entraram ÷ cadastros totais","")}
+      ${row("Ainda no grupo",(m.aindaWpp||0).toLocaleString("pt-BR"),m.txAindaWpp!=null?`${fPct(m.txAindaWpp)} dos cadastros`:"","")}
       <div style="height:10px"></div>
       ${row("Tx quente",fPctOrDash(m.quentePct),metaP(METAS_RESUMO.quente),metaEmoji(m.quentePct,METAS_RESUMO.quente.val,METAS_RESUMO.quente.higher))}
       ${row("Tx morno",fPctOrDash(m.mornoPct),"","")}
@@ -9796,6 +10020,10 @@ Custo por cadastro AC Tráfego:\t${c.txt}\t${c.emoji} (🎯: ${fUSD(META_CPL)})
 Cadastros no AC Orgânico:\t${m.leadsOrganico}
 Cadastros no AC Total:\t${m.leads}${pctAtingimento!=null?`\t(atingimento: ${fPct(pctAtingimento)})`:""}
 
+Entraram no grupo (WhatsApp):\t${(m.entradasWpp||0).toLocaleString("pt-BR")}
+% de entrada no grupo:\t${fPctOrDash(m.txEntradaWpp)}
+Ainda no grupo:\t${(m.aindaWpp||0).toLocaleString("pt-BR")}\t(${fPctOrDash(m.txAindaWpp)})
+
 Tx quente:\t${fPctOrDash(m.quentePct)}
 Tx morno:\t${fPctOrDash(m.mornoPct)}
 Tx frio:\t${fPctOrDash(m.frioPct)}
@@ -9814,7 +10042,7 @@ Tx conv Pg cadastro${m.txConvPgAprox?" (por cliques)":""}:\t${fPctOrDash(m.txCon
 Connect Rate:\t${fPctOrDash(m.connectRate)}\t${metaEmoji(m.connectRate,METAS_RESUMO.connectRate.val,METAS_RESUMO.connectRate.higher)} ${METAS_RESUMO.connectRate.val!=null?`(🎯: ${METAS_RESUMO.connectRate.val}%)`:""}`}`;
   }
   const resumoText=
-`*och_nov26 - Resumo consolidado*
+`*och_dez26 - Resumo consolidado*
 
 ${textBlock("*-> Total*",tot,"",ct,(PLANO_DIARIO.length?planoAteHoje():null),planoTotalLancamento())}
 ---------------------
@@ -9826,7 +10054,7 @@ ${textBlock("Hoje",hoje,fDateBR(today),ch_,planForDate(today),null,true)}`;
     <div class="hdr" style="margin-bottom:16px">
       <div>
         <div class="hdr-title">Resumo diário</div>
-        <div class="hdr-sub">och_nov26 · Captação · ontem: ${fDateBR(yest)} · hoje: ${fDateBR(today)}</div>
+        <div class="hdr-sub">och_dez26 · Captação · ontem: ${fDateBR(yest)} · hoje: ${fDateBR(today)}</div>
       </div>
       <button onclick="copyResumo()" class="btn-copy-resumo" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:rgba(59,130,246,.18);border:1px solid rgba(96,165,250,.35);color:#93c5fd;border-radius:9px;cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif">
         📋 Copiar resumo
@@ -9849,7 +10077,7 @@ ${textBlock("Hoje",hoje,fDateBR(today),ch_,planForDate(today),null,true)}`;
     ${stageResumoSection("🎓 Resumo Aulas","3 aulas · identificadas pelo nome da campanha",aulasResumoHtml(),"aulas",aulasResumoText())}
     ${stageResumoSection("🛒 Resumo Carrinho",`mídia: ${carrinhoMetaRows().length} linha(s) · vendas: ${(S.carrinhoVendas||[]).length} (${S.carrinhoVendasTrafego||0} de tráfego · ${S.carrinhoVendasOutras||0} orgânica(s)/outras)`,carrinhoResumoHtml(),"carrinho",carrinhoResumoText())}
 
-    <div class="foot">och_nov26 · Captação · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Captação · Google Sheets</div>`;
   el._resumoText=resumoText;
   restoreStageFocus(_fid);
 }
@@ -10102,7 +10330,7 @@ function renderMetricasTrafego(){
       <div style="position:relative"><canvas id="c-connect"></canvas><div class="tip" id="t-connect"></div></div>
     </div>
     ${daily.length===0?`<div class="err" style="margin-top:12px">Nenhum dado no período selecionado.</div>`:""}
-    <div class="foot">och_nov26 · Captação · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Captação · Google Sheets</div>`;
 
   requestAnimationFrame(()=>{
     // Todos os gráficos desta aba em azul (CHART_INV) — antes cada métrica
@@ -10141,11 +10369,11 @@ function renderStagePage(pageId,label,planArr){
         <div class="hdr-sub">em construção</div>
       </div>
     </div>
-    <div class="foot">och_nov26 · ${label}</div>`;
+    <div class="foot">och_dez26 · ${label}</div>`;
 }
 
 // ── Carrinho: Principal (KPIs + gráficos) ───────────────────────────────────
-// A etapa de Carrinho tem só DUAS pernas no och_nov26: TRÁFEGO (aba própria
+// A etapa de Carrinho tem só DUAS pernas no och_dez26: TRÁFEGO (aba própria
 // "Base Carrinho", com investimento, cliques, impressões e checkouts
 // iniciados) e VENDA (aba "Base Vendas", com o valor e a origem de cada
 // compra). Não existe ficha de interesse no meio — quem clica vai direto pro
@@ -10278,7 +10506,7 @@ function renderCarrinhoPrincipal(){
     </div>
 
     ${daily.length===0?`<div class="err">Nenhum dado no período selecionado — o Carrinho ainda não começou ou os dados ainda não chegaram na planilha.</div>`:""}
-    <div class="foot">och_nov26 · Carrinho · Google Sheets</div>`;
+    <div class="foot">och_dez26 · Carrinho · Google Sheets</div>`;
 
   requestAnimationFrame(()=>{
     const box1=document.getElementById("c-carrinho-dual")?.parentElement;
@@ -10498,7 +10726,7 @@ function renderCarrinhoVendas(){
       </table>
     </div>
 
-    <div class="foot">och_nov26 · Carrinho · Vendas</div>`;
+    <div class="foot">och_dez26 · Carrinho · Vendas</div>`;
 
   requestAnimationFrame(()=>{
     const box=document.getElementById("c-carrinho-vendas")?.parentElement;
@@ -10783,7 +11011,7 @@ function renderCarrinhoAnuncios(){
       </div>
       <pre style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);white-space:pre-wrap;line-height:1.9;margin:0;user-select:all">${adResumoText.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</pre>
     </div>`:""}
-    <div class="foot">och_nov26 · Carrinho · Campanhas/Anúncios</div>`;
+    <div class="foot">och_dez26 · Carrinho · Campanhas/Anúncios</div>`;
 }
 
 // ── Helpers compartilhados dos resumos de etapa (Aquecimento/Lembrete/Aulas) ─
@@ -10903,7 +11131,7 @@ function aquecimentoResumoText(){
   const planClicks=(plan!=null&&metas)?Math.round(plan/metas.cpc.val):null;
   const bm=(v,meta,higher,fmt)=>metas?`${metaEmojiGlobal(v,meta,higher)} Plan consolidado: ${fmt(meta)}`:"sem meta ainda";
   const planTxt=plan!=null?`(planej até hoje: ${fUSD(plan)})`:"(sem plano p/ este período)";
-  return `*och_nov26 - Resumo Aquecimento*${metas?" - benchmark":""}
+  return `*och_dez26 - Resumo Aquecimento*${metas?" - benchmark":""}
 
 ${first?fDateBR(first):"—"}\t${fDateBR(todayISO())}
 
@@ -10959,7 +11187,7 @@ function lembreteResumoText(){
   const freq=alcance>0?m.impressions/alcance:null;
   const plan=planoAcumAteHoje(PLANO_LEMBRETE);
   const planTxt=plan!=null?`(planej até hoje: ${fUSD(plan)})`:"(sem plano p/ este período)";
-  return `*och_nov26 - Resumo Lembrete*
+  return `*och_dez26 - Resumo Lembrete*
 
 Date\t${fDateBR(todayISO())}
 
@@ -11080,7 +11308,7 @@ function grupoVipResumoText(){
   const M=GRUPO_VIP_METAS, m=grupoVipMetrics();
   const num=v=>String(v).replace(".",",");
   const f=(v,k)=>v!=null?metaEmojiGlobal(v,M[k].val,M[k].higher):"⚪";
-  return `*och_nov26 - Resumo Grupo VIP*
+  return `*och_dez26 - Resumo Grupo VIP*
 
 Investimento: ${fUSD(m.spend)}
 Cliques no link: ${m.clicks.toLocaleString("pt-BR")}
@@ -11099,7 +11327,7 @@ function aulasResumoHtml(){
   return `${aulaResumoHtml(1,AULA01_METAS)}${aulaResumoHtml(2,null)}${aulaResumoHtml(3,null)}`;
 }
 function aulasResumoText(){
-  return `*och_nov26 - Resumo Aulas*
+  return `*och_dez26 - Resumo Aulas*
 3 aulas · identificadas pelo nome da campanha
 
 ${aulaResumoTextBlock(1,AULA01_METAS)}
@@ -11155,7 +11383,7 @@ CPC:\t${m.cpc!=null?fUSD(m.cpc):fUSD(0)}
 CTR:\t${m.ctr!=null?fPct(m.ctr):fPct(0)}
 CPM:\t${m.cpm!=null?fUSD(m.cpm):fUSD(0)}`;
   }
-  return `och_nov26 | Carrinho
+  return `och_dez26 | Carrinho
 
 ${bloco("Total - Consolidado",carrinhoBloco(null,null))}
 ---------------------
@@ -11390,7 +11618,7 @@ function renderAquecimento(){
     ${S.error?`<div class="err">⚠️ ${S.error}</div>`:""}
     ${stageErroHtml("aquecimento")}
     ${rows.length===0?`<div class="err" style="margin-top:10px">Nenhum dado carregado ainda para esta etapa.</div>`:stageAnalysisHtml("aquecimento",rows,AQUECIMENTO_METAS,"aquecimento")}
-    <div class="foot">och_nov26 · Aquecimento</div>`;
+    <div class="foot">och_dez26 · Aquecimento</div>`;
   restoreStageFocus(_fid);
   if(rows.length>0)requestAnimationFrame(()=>mountStageCharts("aquecimento",rows,AQUECIMENTO_METAS));
 }
@@ -11413,7 +11641,7 @@ function renderLembrete(){
     ${S.error?`<div class="err">⚠️ ${S.error}</div>`:""}
     ${stageErroHtml("lembrete")}
     ${rows.length===0?`<div class="err" style="margin-top:10px">Nenhum dado carregado ainda para esta etapa.</div>`:stageAnalysisHtml("lembrete",rows,LEMBRETE_METAS,"lembrete")}
-    <div class="foot">och_nov26 · Lembrete</div>`;
+    <div class="foot">och_dez26 · Lembrete</div>`;
   restoreStageFocus(_fid);
   if(rows.length>0)requestAnimationFrame(()=>mountStageCharts("lembrete",rows,LEMBRETE_METAS));
 }
@@ -11466,7 +11694,7 @@ function renderAulas(){
     ${S.error?`<div class="err">⚠️ ${S.error}</div>`:""}
     ${stageErroHtml("aulas")}
     ${rows.length===0?`<div class="err" style="margin-top:10px">Nenhum dado carregado ainda para esta aula.</div>`:stageAnalysisHtml(cfg.scope,rows,cfg.metas,cfg.alcanceKey)}
-    <div class="foot">och_nov26 · Aulas · ${cfg.label}</div>`;
+    <div class="foot">och_dez26 · Aulas · ${cfg.label}</div>`;
   restoreStageFocus(_fid);
   if(rows.length>0)requestAnimationFrame(()=>mountStageCharts(cfg.scope,rows,cfg.metas,"bar"));
 }
@@ -11674,7 +11902,7 @@ function renderPlanoReal(){
     ${stageTable("Aulas","Aulas",PLANO_AULAS)}
     ${stageTable("Carrinho","Carrinho",PLANO_CARRINHO)}
 
-    <div class="foot">och_nov26 · Planejado × Realizado · planejamento manual + Google Sheets</div>`;
+    <div class="foot">och_dez26 · Planejado × Realizado · planejamento manual + Google Sheets</div>`;
 }
 
 // ── Main render ───────────────────────────────────────────────────────────
@@ -11689,6 +11917,7 @@ function render(){
     else if(S.currentSubPage==="anuncios")renderAnuncios();
     else if(S.currentSubPage==="metricas")renderMetricasTrafego();
     else if(S.currentSubPage==="leads")renderLeads();
+    else if(S.currentSubPage==="pesquisa")renderPesquisa();
   }
   else if(S.currentPage==="aquecimento")renderAquecimento();
   else if(S.currentPage==="lembrete")renderLembrete();
@@ -11739,7 +11968,7 @@ window.OCH=(function(){
     posiciona();
     if(!frame){
       frame=document.createElement("iframe");
-      frame.title="och_nov26";
+      frame.title="och_dez26";
       frame.srcdoc='<!DOCTYPE html><html lang="pt-BR">'+document.getElementById("och-tpl").innerHTML+'</html>';
       root.appendChild(frame);
     }
