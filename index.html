@@ -8588,6 +8588,14 @@ function gapTd(gapPct,actionLeads,leadsRaw){
 // nunca tira média das linhas, que daria o mesmo peso a uma campanha de $5 e
 // a uma de $5.000. As % de faixa e de resposta da pesquisa saem da mesma
 // função que as linhas usam, aplicada ao conjunto de leads somado.
+// % de resposta da pesquisa de um grupo de leads (campanha, anúncio ou total):
+// leads que responderam a pesquisa COMPLETA ÷ leads. Mesma conta do Resumo
+// diário (cruzamento por e-mail/telefone — ver pesquisaDaLead).
+function respPesquisaDe(leadsArr){
+  if(!leadsArr||!leadsArr.length) return {respPesq:null,respPesqN:0};
+  const n=leadsArr.filter(l=>{const x=pesquisaDaLead(l);return x&&x.completa;}).length;
+  return {respPesq:(n/leadsArr.length)*100,respPesqN:n};
+}
 function somaLinhas(rows){
   const t=rows.reduce((a,r)=>({
     spend:a.spend+r.spend, clicks:a.clicks+r.clicks,
@@ -8598,7 +8606,7 @@ function somaLinhas(rows){
   const leads=leadsArr.length;
   const q=qualityFromLeadsArray(leadsArr);
   const temRaw=rows.some(r=>r.leadsRaw!=null);
-  return {...t,leads,...q,
+  return {...t,leads,...q,...respPesquisaDe(leadsArr),
     gapPct:(temRaw&&t.leadsRaw>0)?((t.actionLeads-t.leadsRaw)/t.leadsRaw)*100:null,
     cpc:t.clicks>0?t.spend/t.clicks:0,
     ctr:t.impressions>0?(t.clicks/t.impressions)*100:0,
@@ -8627,7 +8635,7 @@ function getCampRows(start,end){
     const gapPct=leadsRaw>0?((c.actionLeads-leadsRaw)/leadsRaw)*100:null;
     // _leadsArr fica na linha só pra linha de TOTAL poder recalcular as % de
     // faixa/pesquisa sobre o conjunto, sem varrer a base de leads de novo.
-    return {...c,leads,leadsRaw,gapPct,_leadsArr:leadsArr,...q,
+    return {...c,leads,leadsRaw,gapPct,_leadsArr:leadsArr,...q,...respPesquisaDe(leadsArr),
       cpc:c.clicks>0?c.spend/c.clicks:0, ctr:c.impressions>0?(c.clicks/c.impressions)*100:0,
       cpm:c.impressions>0?(c.spend/c.impressions)*1000:0, cpl:leads>0?c.spend/leads:0};
   });
@@ -8648,7 +8656,7 @@ function getAdRows(start,end,selectedCamps){
     const leadsArr=getLeadsRowsForAd(start,end,a.adName,hasSel?selectedCamps:null);
     const leads=leadsArr.length;
     const q=qualityFromLeadsArray(leadsArr);
-    return {...a,leads,_leadsArr:leadsArr,...q,campNames:[...a.camps].join(", "),
+    return {...a,leads,_leadsArr:leadsArr,...q,...respPesquisaDe(leadsArr),campNames:[...a.camps].join(", "),
       cpc:a.clicks>0?a.spend/a.clicks:0, ctr:a.impressions>0?(a.clicks/a.impressions)*100:0,
       cpm:a.impressions>0?(a.spend/a.impressions)*1000:0, cpl:leads>0?a.spend/leads:0};
   });
@@ -9651,6 +9659,7 @@ function renderAnuncios(){
           ${thC("spend","Investimento",true)}
           ${thC("leads","Leads",true)}
           ${thC("cpl","Custo/lead",true)}
+          ${thC("respPesq","% resp. pesquisa",true)}
           ${PESQUISA_ATIVA?`${thC("faixaA","Tx Faixa A",true)}
           ${thC("faixaB","Tx Faixa B",true)}
           ${thC("faixaC","Tx Faixa C",true)}
@@ -9671,6 +9680,7 @@ function renderAnuncios(){
               <td class="mono" style="text-align:right">${fUSD(c.spend)}</td>
               <td class="mono" style="text-align:right">${c.leads}</td>
               <td style="text-align:right;color:${c.cpl>0?statusColor(c.cpl,META_CPL,false):"var(--muted)"}">${c.cpl>0?fUSD(c.cpl):"—"}</td>
+              <td class="mono" style="text-align:right" title="${c.respPesqN} de ${c.leads} leads responderam a pesquisa completa">${fPctOrDash(c.respPesq)}</td>
               ${PESQUISA_ATIVA?`${faixaTd(c.faixaA,"faixaA")}
               ${faixaTd(c.faixaB,"faixaB")}
               ${faixaTd(c.faixaC,"faixaC")}
@@ -9689,6 +9699,7 @@ function renderAnuncios(){
           ${tdT(fUSD(campTot.spend))}
           ${tdT(campTot.leads.toLocaleString("pt-BR"))}
           ${tdT(campTot.cpl>0?fUSD(campTot.cpl):"—",`color:${campTot.cpl>0?statusColor(campTot.cpl,META_CPL,false):"var(--muted)"}`)}
+          ${tdT(fPctOrDash(campTot.respPesq))}
           ${PESQUISA_ATIVA?`${tdT(fPctOrDash(campTot.faixaA))}
           ${tdT(fPctOrDash(campTot.faixaB))}
           ${tdT(fPctOrDash(campTot.faixaC))}
@@ -9720,6 +9731,7 @@ function renderAnuncios(){
           ${thC("spend","Investimento",false)}
           ${thC("leads","Leads",false)}
           ${thC("cpl","Custo/lead",false)}
+          ${thC("respPesq","% resp. pesquisa",false)}
           ${PESQUISA_ATIVA?`${thC("faixaA","Tx Faixa A",false)}
           ${thC("faixaB","Tx Faixa B",false)}
           ${thC("faixaC","Tx Faixa C",false)}
@@ -9740,6 +9752,7 @@ function renderAnuncios(){
               <td class="mono" style="text-align:right">${fUSD(a.spend)}</td>
               <td class="mono" style="text-align:right">${a.leads}</td>
               <td style="text-align:right;color:${a.cpl>0?statusColor(a.cpl,META_CPL,false):"var(--muted)"}">${a.cpl>0?fUSD(a.cpl):"—"}</td>
+              <td class="mono" style="text-align:right" title="${a.respPesqN} de ${a.leads} leads responderam a pesquisa completa">${fPctOrDash(a.respPesq)}</td>
               ${PESQUISA_ATIVA?`${faixaTd(a.faixaA,"faixaA")}
               ${faixaTd(a.faixaB,"faixaB")}
               ${faixaTd(a.faixaC,"faixaC")}
@@ -9758,6 +9771,7 @@ function renderAnuncios(){
           ${tdT(fUSD(adTot.spend))}
           ${tdT(adTot.leads.toLocaleString("pt-BR"))}
           ${tdT(adTot.cpl>0?fUSD(adTot.cpl):"—",`color:${adTot.cpl>0?statusColor(adTot.cpl,META_CPL,false):"var(--muted)"}`)}
+          ${tdT(fPctOrDash(adTot.respPesq))}
           ${PESQUISA_ATIVA?`${tdT(fPctOrDash(adTot.faixaA))}
           ${tdT(fPctOrDash(adTot.faixaB))}
           ${tdT(fPctOrDash(adTot.faixaC))}
